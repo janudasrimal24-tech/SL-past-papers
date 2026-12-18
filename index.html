@@ -4,56 +4,100 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SL Past Papers</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #eef2f7;
   color: #172033;
 }
+
 header {
   background: #1746a2;
   color: white;
   text-align: center;
   padding: 35px 15px;
 }
+
+header h1 {
+  margin: 0 0 12px;
+  font-size: 38px;
+}
+
 main {
   max-width: 1100px;
   margin: auto;
-  padding: 20px;
+  padding: 22px;
 }
+
 .filters, .card {
   background: white;
   padding: 20px;
   border-radius: 14px;
   margin-bottom: 16px;
 }
+
 input, select {
   width: 100%;
-  padding: 12px;
-  margin: 6px 0;
-  font-size: 16px;
+  padding: 13px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
+  font-size: 16px;
+  background: white;
 }
-.grid {
+
+.selects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
 }
-a {
-  display: inline-block;
-  padding: 10px 16px;
+
+.card {
+  border: 1px solid #dbe3ed;
+  overflow-wrap: anywhere;
+}
+
+.card h3 {
+  margin: 0 0 10px;
+}
+
+.card p {
+  color: #475569;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.actions a {
   background: #1746a2;
   color: white;
-  border-radius: 8px;
   text-decoration: none;
-  margin: 4px;
+  padding: 11px 18px;
+  border-radius: 8px;
+}
+
+.actions .download {
+  background: #16803c;
+}
+
+@media (max-width: 650px) {
+  .selects {
+    grid-template-columns: 1fr;
+  }
+  main { padding: 14px; }
 }
 </style>
 </head>
+
 <body>
+
 <header>
   <h1>SL Past Papers</h1>
   <p>Sri Lanka A/L Paper Library</p>
@@ -61,57 +105,38 @@ a {
 
 <main>
   <h2>A/L Papers</h2>
-  <section class="filters">
-    <input id="search" placeholder="Search papers">
-    <div class="grid">
-      <select id="subject"></select>
+
+  <div class="filters">
+    <input id="search" placeholder="Search subjects or papers">
+
+    <div class="selects">
+      <select id="subject">
+        <option value="">All Subjects</option>
+        <option value="ICT">ICT</option>
+      </select>
+
       <select id="medium">
         <option value="">All Mediums</option>
-        <option>Sinhala</option>
-        <option>Tamil</option>
-        <option>English</option>
+        <option value="Sinhala">Sinhala</option>
+        <option value="English">English</option>
+        <option value="Tamil">Tamil</option>
       </select>
-      <select id="type">
+
+      <select id="term">
         <option value="">All Paper Types</option>
-        <option>Past Paper</option>
-        <option>Grade 12 Term 1</option>
-        <option>Grade 12 Term 2</option>
-        <option>Grade 12 Term 3</option>
-        <option>Grade 13 Term 1</option>
-        <option>Grade 13 Term 2</option>
-        <option>Grade 13 Term 3</option>
+        <option value="Grade 12 Term 1">Grade 12 Term 1</option>
+        <option value="Grade 12 Term 2">Grade 12 Term 2</option>
+        <option value="Grade 12 Term 3">Grade 12 Term 3</option>
       </select>
     </div>
-  </section>
+  </div>
+
   <h2>Paper Library</h2>
-  <div id="results"></div>
+  <p id="count"></p>
+  <div id="library"></div>
 </main>
 
 <script>
-const subjects = [
-  "ICT", "Physics", "Chemistry", "Biology",
-  "Combined Mathematics", "Mathematics",
-  "Higher Mathematics", "Agricultural Science",
-  "Accounting", "Business Studies", "Economics",
-  "Business Statistics", "Geography", "Political Science",
-  "Logic and Scientific Method", "History", "Home Economics",
-  "Media Studies", "Sinhala", "Tamil", "English",
-  "General English", "Common General Test", "Pali",
-  "Sanskrit", "Arabic", "Malay", "French", "German",
-  "Russian", "Hindi", "Chinese", "Japanese",
-  "Buddhism", "Hinduism", "Christianity", "Islam",
-  "Buddhist Civilization", "Hindu Civilization",
-  "Islamic Civilization", "Christian Civilization",
-  "Greek and Roman Civilization", "Art", "Dancing",
-  "Bharatha Dancing", "Oriental Music", "Carnatic Music",
-  "Western Music", "Drama and Theatre Sinhala",
-  "Drama and Theatre Tamil", "Drama and Theatre English",
-  "Engineering Technology", "Biosystems Technology",
-  "Science for Technology", "Civil Technology",
-  "Mechanical Technology", "Electrical Technology",
-  "Food Technology", "Agriculture Technology"
-];
-
 const papers = [
   {
     subject: "ICT",
@@ -154,65 +179,93 @@ const papers = [
     medium: "Sinhala",
     type: "Grade 12 Term 2",
     pdf: "Grade 12 ICT 2nd Term Test Paper Sinhala Medium 2020 (Southern Province).pdf"
+  },
+  {
+    subject: "ICT",
+    year: 2026,
+    medium: "Sinhala",
+    type: "Grade 12 Term 3",
+    pdf: "Grade 12 ICT 3rd Term Test Paper Sinhala Medium 2026 (Western Province).pdf"
+  },
+  {
+    subject: "ICT",
+    year: 2023,
+    medium: "Unknown",
+    type: "Grade 12 Term 3",
+    pdf: "Grade 12 southern Province ICT 3rd Term Test Paper 2023.pdf"
   }
 ];
 
+const search = document.getElementById("search");
 const subject = document.getElementById("subject");
 const medium = document.getElementById("medium");
-const type = document.getElementById("type");
-const search = document.getElementById("search");
-const results = document.getElementById("results");
+const term = document.getElementById("term");
+const library = document.getElementById("library");
+const count = document.getElementById("count");
 
-subject.add(new Option("All Subjects", ""));
-subjects.forEach(name => subject.add(new Option(name, name)));
+function showPapers() {
+  const query = search.value.trim().toLowerCase();
 
-function render() {
-  results.replaceChildren();
+  const results = papers.filter(p => {
+    const text = [
+      p.subject, p.year, p.medium, p.type, p.pdf
+    ].join(" ").toLowerCase();
 
-  const matches = papers.filter(p =>
-    (!subject.value || p.subject === subject.value) &&
-    (!medium.value || p.medium === medium.value) &&
-    (!type.value || p.type === type.value) &&
-    `${p.subject} ${p.year} ${p.type} ${p.medium}`
-      .toLowerCase().includes(search.value.trim().toLowerCase())
-  );
+    return text.includes(query)
+      && (!subject.value || p.subject === subject.value)
+      && (!medium.value || p.medium === medium.value)
+      && (!term.value || p.type === term.value);
+  });
 
-  if (!matches.length) {
-    results.textContent = "No matching papers available yet.";
+  library.replaceChildren();
+  count.textContent = results.length + " papers found";
+
+  if (!results.length) {
+    library.textContent = "No matching papers available.";
     return;
   }
 
-  matches.forEach(p => {
+  results.forEach(p => {
     const card = document.createElement("article");
     card.className = "card";
 
-    const heading = document.createElement("h3");
-    heading.textContent = `${p.subject} ${p.year}`;
+    const title = document.createElement("h3");
+    title.textContent = p.pdf.replace(/\.pdf$/i, "");
 
-    const info = document.createElement("p");
-    info.textContent = `${p.type} | ${p.medium}`;
+    const details = document.createElement("p");
+    details.textContent =
+      p.type + " | " + p.year + " | " + p.medium;
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const url = "./" + encodeURIComponent(p.pdf);
 
     const open = document.createElement("a");
-    open.textContent = "Open PDF";
-    open.href = encodeURIComponent(p.pdf);
+    open.href = url;
     open.target = "_blank";
     open.rel = "noopener";
+    open.textContent = "Open PDF";
 
     const download = document.createElement("a");
-    download.textContent = "Download PDF";
-    download.href = encodeURIComponent(p.pdf);
+    download.href = url;
     download.download = p.pdf;
+    download.className = "download";
+    download.textContent = "Download PDF";
 
-    card.append(heading, info, open, download);
-    results.append(card);
+    actions.append(open, download);
+    card.append(title, details, actions);
+    library.append(card);
   });
 }
 
-search.addEventListener("input", render);
-[subject, medium, type].forEach(el =>
-  el.addEventListener("change", render)
-);
-render();
+search.addEventListener("input", showPapers);
+subject.addEventListener("change", showPapers);
+medium.addEventListener("change", showPapers);
+term.addEventListener("change", showPapers);
+
+showPapers();
 </script>
+
 </body>
 </html>
