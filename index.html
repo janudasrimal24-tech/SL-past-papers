@@ -1,47 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SL Past Papers</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      margin: 0;
-      color: #172033;
-    }
-    header {
-      background: #1746a2;
-      color: white;
-      padding: 30px;
-      text-align: center;
-    }
-    main {
-      max-width: 800px;
-      margin: auto;
-      padding: 20px;
-    }
-    .card {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      margin-top: 16px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SL Past Papers | A/L Papers</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  color: #172033;
+}
+
+header {
+  background: #1746a2;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 22px;
+}
+
+.filters, .card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  border: 1px solid #dbe3ef;
+}
+
+a {
+  display: inline-block;
+  background: #1746a2;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin: 4px 0;
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>SL Past Papers</h1>
-    <p>Sri Lanka A/L and O/L Past Papers</p>
-  </header>
-  <main>
-    <h2>A/L Papers</h2>
-    <div class="card">
-      <h3>Grade 12 ICT</h3>
-      <p>3rd Term Test Paper</p>
-      <p>PDF coming soon</p>
+<header>
+  <h1>SL Past Papers</h1>
+  <p>Sri Lanka A/L Paper Library</p>
+</header>
+
+<main>
+  <h2>A/L Papers</h2>
+
+  <section class="filters">
+    <input id="search" placeholder="Search subjects or papers">
+
+    <div class="grid">
+      <select id="subject">
+        <option value="">All Subjects</option>
+      </select>
+
+      <select id="medium">
+        <option value="">All Mediums</option>
+        <option>Sinhala</option>
+        <option>Tamil</option>
+        <option>English</option>
+      </select>
+
+      <select id="type">
+        <option value="">All Paper Types</option>
+        <option>Past Paper</option>
+        <option>Grade 12 Term 1</option>
+        <option>Grade 12 Term 2</option>
+        <option>Grade 12 Term 3</option>
+        <option>Grade 13 Term 1</option>
+        <option>Grade 13 Term 2</option>
+        <option>Grade 13 Term 3</option>
+      </select>
     </div>
-  </main>
+  </section>
+
+  <h2>Paper Library</h2>
+  <div id="papers"></div>
+</main>
+
+<script>
+const subjects = [
+  "ICT", "Physics", "Chemistry", "Biology",
+  "Combined Mathematics", "Mathematics",
+  "Higher Mathematics", "Agricultural Science",
+  "Accounting", "Business Studies", "Economics",
+  "Business Statistics", "Geography",
+  "Political Science", "Logic and Scientific Method",
+  "History", "Home Economics", "Media Studies",
+  "Sinhala", "Tamil", "English", "General English",
+  "Common General Test", "Pali", "Sanskrit",
+  "Arabic", "Malay", "French", "German",
+  "Russian", "Hindi", "Chinese", "Japanese",
+  "Buddhism", "Hinduism", "Christianity", "Islam",
+  "Buddhist Civilization", "Hindu Civilization",
+  "Islamic Civilization", "Christian Civilization",
+  "Greek and Roman Civilization",
+  "Art", "Dancing", "Bharatha Dancing",
+  "Oriental Music", "Carnatic Music", "Western Music",
+  "Drama and Theatre Sinhala", "Drama and Theatre Tamil",
+  "Drama and Theatre English",
+  "Engineering Technology", "Biosystems Technology",
+  "Science for Technology", "Civil Technology",
+  "Mechanical Technology", "Electrical Technology",
+  "Food Technology", "Agriculture Technology"
+];
+
+// PDF upload කළ පසු මේ ලැයිස්තුවට විස්තර එකතු කරන්න.
+const papers = [
+  // Example:
+  // {
+  //   subject: "ICT",
+  //   year: 2023,
+  //   medium: "English",
+  //   type: "Past Paper",
+  //   pdf: "papers/ict-2023-english.pdf",
+  //   scheme: "papers/ict-2023-scheme.pdf"
+  // }
+];
+
+const subject = document.getElementById("subject");
+const medium = document.getElementById("medium");
+const type = document.getElementById("type");
+const search = document.getElementById("search");
+const area = document.getElementById("papers");
+
+subjects.forEach(name => {
+  subject.add(new Option(name, name));
+});
+
+function render() {
+  area.replaceChildren();
+
+  const matches = papers.filter(p =>
+    (!subject.value || p.subject === subject.value) &&
+    (!medium.value || p.medium === medium.value) &&
+    (!type.value || p.type === type.value) &&
+    (p.subject + " " + p.year + " " + p.type)
+      .toLowerCase().includes(search.value.toLowerCase())
+  );
+
+  if (!matches.length) {
+    area.textContent = "No matching papers available yet.";
+    return;
+  }
+
+  matches.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = p.subject + " " + p.year;
+
+    const info = document.createElement("p");
+    info.textContent = p.type + " | " + p.medium;
+
+    card.append(title, info);
+
+    function addLink(label, path) {
+      if (!path) return;
+      const link = document.createElement("a");
+      link.textContent = label;
+      link.href = path;
+      link.download = "";
+      card.append(link);
+    }
+
+    addLink("Download Paper", p.pdf);
+    addLink("Marking Scheme", p.scheme);
+    area.append(card);
+  });
+}
+
+search.addEventListener("input", render);
+[subject, medium, type].forEach(el =>
+  el.addEventListener("change", render)
+);
+
+render();
+</script>
 </body>
 </html>
