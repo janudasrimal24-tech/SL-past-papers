@@ -6,7 +6,9 @@
 <title>SL Past Papers</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -91,7 +93,10 @@ input, select {
   .selects {
     grid-template-columns: 1fr;
   }
-  main { padding: 14px; }
+
+  main {
+    padding: 14px;
+  }
 }
 </style>
 </head>
@@ -124,9 +129,14 @@ input, select {
 
       <select id="term">
         <option value="">All Paper Types</option>
+
         <option value="Grade 12 Term 1">Grade 12 Term 1</option>
         <option value="Grade 12 Term 2">Grade 12 Term 2</option>
         <option value="Grade 12 Term 3">Grade 12 Term 3</option>
+
+        <option value="Grade 13 Term 1">Grade 13 Term 1</option>
+        <option value="Grade 13 Term 2">Grade 13 Term 2</option>
+        <option value="Grade 13 Term 3">Grade 13 Term 3</option>
       </select>
     </div>
   </div>
@@ -138,6 +148,7 @@ input, select {
 
 <script>
 const papers = [
+  // Grade 12 - Term 1
   {
     subject: "ICT",
     year: 2019,
@@ -159,6 +170,8 @@ const papers = [
     type: "Grade 12 Term 1",
     pdf: "Grade 12 ICT 1st Term Test Paper Sinhala Medium 2022 (Southlands College).pdf"
   },
+
+  // Grade 12 - Term 2
   {
     subject: "ICT",
     year: 2020,
@@ -180,6 +193,8 @@ const papers = [
     type: "Grade 12 Term 2",
     pdf: "Grade 12 ICT 2nd Term Test Paper Sinhala Medium 2020 (Southern Province).pdf"
   },
+
+  // Grade 12 - Term 3
   {
     subject: "ICT",
     year: 2026,
@@ -193,6 +208,68 @@ const papers = [
     medium: "Unknown",
     type: "Grade 12 Term 3",
     pdf: "Grade 12 southern Province ICT 3rd Term Test Paper 2023.pdf"
+  },
+
+  // Grade 13 - Term 1
+  {
+    subject: "ICT",
+    year: 2019,
+    medium: "Sinhala",
+    type: "Grade 13 Term 1",
+    pdf: "Grade 13 ICT 1st Term Test Paper Sinhala Medium 2019 (North Western Province).pdf"
+  },
+  {
+    subject: "ICT",
+    year: 2020,
+    medium: "Sinhala",
+    type: "Grade 13 Term 1",
+    pdf: "Grade 13 ICT 1st Term Test Paper Sinhala Medium 2020 (North Western Province).pdf"
+  },
+  {
+    subject: "ICT",
+    year: 2018,
+    medium: "Sinhala",
+    type: "Grade 13 Term 1",
+    pdf: "sg13_ict_3rd 1_tp_southern_2018.pdf"
+  },
+
+  // Grade 13 - Term 2
+  {
+    subject: "ICT",
+    year: 2020,
+    medium: "Sinhala",
+    type: "Grade 13 Term 2",
+    pdf: "Grade 13 ICT 2nd Term Test Paper Sinhala Medium 2020 (Southern Province).pdf"
+  },
+  {
+    subject: "ICT",
+    year: 2018,
+    medium: "Sinhala",
+    type: "Grade 13 Term 2",
+    pdf: "ICT_13_S_2.pdf"
+  },
+
+  // Grade 13 - Term 3
+  {
+    subject: "ICT",
+    year: 2024,
+    medium: "Sinhala",
+    type: "Grade 13 Term 3",
+    pdf: "Grade 13 ICT 3rd Term Test Paper Sinhala Medium 2024 (Uva Province).pdf"
+  },
+  {
+    subject: "ICT",
+    year: 2026,
+    medium: "Sinhala",
+    type: "Grade 13 Term 3",
+    pdf: "Grade 13 ICT 3rd Term Test Paper Sinhala Medium 2026 (North Western Province).pdf"
+  },
+  {
+    subject: "ICT",
+    year: 2026,
+    medium: "Sinhala",
+    type: "Grade 13 Term 3",
+    pdf: "Grade 13 ICT 3rd Term Test Paper Sinhala Medium 2026 (Southern Province).pdf"
   }
 ];
 
@@ -208,7 +285,11 @@ function showPapers() {
 
   const results = papers.filter(p => {
     const text = [
-      p.subject, p.year, p.medium, p.type, p.pdf
+      p.subject,
+      p.year,
+      p.medium,
+      p.type,
+      p.pdf
     ].join(" ").toLowerCase();
 
     return text.includes(query)
