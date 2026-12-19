@@ -29,6 +29,11 @@ header h1 {
   font-size: 38px;
 }
 
+header p {
+  margin: 0;
+  font-size: 18px;
+}
+
 main {
   max-width: 1100px;
   margin: auto;
@@ -89,6 +94,14 @@ input, select {
   background: #16803c;
 }
 
+.actions a:hover {
+  opacity: 0.85;
+}
+
+#count {
+  color: #475569;
+}
+
 @media (max-width: 650px) {
   .selects {
     grid-template-columns: 1fr;
@@ -96,6 +109,10 @@ input, select {
 
   main {
     padding: 14px;
+  }
+
+  header h1 {
+    font-size: 30px;
   }
 }
 </style>
@@ -112,22 +129,28 @@ input, select {
   <h2>A/L Papers</h2>
 
   <div class="filters">
-    <input id="search" placeholder="Search subjects or papers">
+    <input
+      id="search"
+      placeholder="Search subjects or papers"
+      aria-label="Search papers"
+    >
 
     <div class="selects">
-      <select id="subject">
+
+      <select id="subject" aria-label="Subject">
         <option value="">All Subjects</option>
         <option value="ICT">ICT</option>
+        <option value="SFT">SFT</option>
       </select>
 
-      <select id="medium">
+      <select id="medium" aria-label="Medium">
         <option value="">All Mediums</option>
         <option value="Sinhala">Sinhala</option>
         <option value="English">English</option>
         <option value="Tamil">Tamil</option>
       </select>
 
-      <select id="term">
+      <select id="term" aria-label="Grade and term">
         <option value="">All Paper Types</option>
 
         <option value="Grade 12 Term 1">Grade 12 Term 1</option>
@@ -138,6 +161,7 @@ input, select {
         <option value="Grade 13 Term 2">Grade 13 Term 2</option>
         <option value="Grade 13 Term 3">Grade 13 Term 3</option>
       </select>
+
     </div>
   </div>
 
@@ -148,7 +172,11 @@ input, select {
 
 <script>
 const papers = [
-  // Grade 12 - Term 1
+
+  // =========================
+  // GRADE 12 ICT - TERM 1
+  // =========================
+
   {
     subject: "ICT",
     year: 2019,
@@ -171,7 +199,10 @@ const papers = [
     pdf: "Grade 12 ICT 1st Term Test Paper Sinhala Medium 2022 (Southlands College).pdf"
   },
 
-  // Grade 12 - Term 2
+  // =========================
+  // GRADE 12 ICT - TERM 2
+  // =========================
+
   {
     subject: "ICT",
     year: 2020,
@@ -194,7 +225,10 @@ const papers = [
     pdf: "Grade 12 ICT 2nd Term Test Paper Sinhala Medium 2020 (Southern Province).pdf"
   },
 
-  // Grade 12 - Term 3
+  // =========================
+  // GRADE 12 ICT - TERM 3
+  // =========================
+
   {
     subject: "ICT",
     year: 2026,
@@ -210,7 +244,10 @@ const papers = [
     pdf: "Grade 12 southern Province ICT 3rd Term Test Paper 2023.pdf"
   },
 
-  // Grade 13 - Term 1
+  // =========================
+  // GRADE 13 ICT - TERM 1
+  // =========================
+
   {
     subject: "ICT",
     year: 2019,
@@ -233,7 +270,10 @@ const papers = [
     pdf: "sg13_ict_3rd 1_tp_southern_2018.pdf"
   },
 
-  // Grade 13 - Term 2
+  // =========================
+  // GRADE 13 ICT - TERM 2
+  // =========================
+
   {
     subject: "ICT",
     year: 2020,
@@ -249,7 +289,10 @@ const papers = [
     pdf: "ICT_13_S_2.pdf"
   },
 
-  // Grade 13 - Term 3
+  // =========================
+  // GRADE 13 ICT - TERM 3
+  // =========================
+
   {
     subject: "ICT",
     year: 2024,
@@ -270,8 +313,111 @@ const papers = [
     medium: "Sinhala",
     type: "Grade 13 Term 3",
     pdf: "Grade 13 ICT 3rd Term Test Paper Sinhala Medium 2026 (Southern Province).pdf"
+  },
+
+  // =========================
+  // GRADE 12 SFT - TERM 1
+  // =========================
+  // Add Grade 12 SFT Term 1 PDFs here later.
+
+  // =========================
+  // GRADE 12 SFT - TERM 2
+  // =========================
+
+  {
+    subject: "SFT",
+    year: 2020,
+    medium: "Sinhala",
+    type: "Grade 12 Term 2",
+    pdf: "Grade 12 SFT 2nd Term Test Paper Sinhala Medium 2020 (Mathugama Education Zone) – Question paper.pdf"
+  },
+  {
+    subject: "SFT",
+    year: 2020,
+    medium: "Sinhala",
+    type: "Grade 12 Term 2",
+    pdf: "Grade 12 SFT 2nd Term Test Paper Sinhala Medium 2020 (Southern Province).pdf"
+  },
+
+  // =========================
+  // GRADE 12 SFT - TERM 3
+  // =========================
+
+  {
+    subject: "SFT",
+    year: 2017,
+    medium: "Sinhala",
+    type: "Grade 12 Term 3",
+    pdf: "Grade 12 SFT 3rd Term Test Paper Sinhala Medium 2017 (North Central Province).pdf"
+  },
+  {
+    subject: "SFT",
+    year: 2019,
+    medium: "Sinhala",
+    type: "Grade 12 Term 3",
+    pdf: "Grade 12 SFT 3rd Term Test Paper Sinhala Medium 2019 (Southern Province).pdf"
+  },
+  {
+    subject: "SFT",
+    year: 2023,
+    medium: "Sinhala",
+    type: "Grade 12 Term 3",
+    pdf: "Grade 12 SFT 3rd Term Test Paper Sinhala Medium 2023 (North Western Province).pdf"
+  },
+
+  // =========================
+  // GRADE 13 SFT - TERM 1
+  // =========================
+
+  {
+    subject: "SFT",
+    year: 2020,
+    medium: "Sinhala",
+    type: "Grade 13 Term 1",
+    pdf: "Grade 13 SFT 1st Term Test Paper Sinhala Medium 2020 (North Western Province).pdf"
+  },
+
+  // =========================
+  // GRADE 13 SFT - TERM 2
+  // =========================
+
+  {
+    subject: "SFT",
+    year: 2020,
+    medium: "Sinhala",
+    type: "Grade 13 Term 2",
+    pdf: "Grade 13 SFT 2nd Term Test Paper Sinhala Medium 2020 (Southern Province).pdf"
+  },
+
+  // =========================
+  // GRADE 13 SFT - TERM 3
+  // =========================
+
+  {
+    subject: "SFT",
+    year: 2026,
+    medium: "Sinhala",
+    type: "Grade 13 Term 3",
+    pdf: "Grade 13 SFT 3rd Term Test Paper Sinhala Medium 2026 (North Western Province).pdf"
+  },
+  {
+    subject: "SFT",
+    year: 2026,
+    medium: "Sinhala",
+    type: "Grade 13 Term 3",
+    pdf: "Grade 13 SFT 3rd Term Test Paper Sinhala Medium 2026 (Sabaragamuwa Province).pdf"
+  },
+  {
+    subject: "SFT",
+    year: 2026,
+    medium: "Sinhala",
+    type: "Grade 13 Term 3",
+    pdf: "Grade 13 SFT 3rd Term Test Paper Sinhala Medium 2026 (Southern Province).pdf"
   }
+
 ];
+
+// Get page elements
 
 const search = document.getElementById("search");
 const subject = document.getElementById("subject");
@@ -279,6 +425,8 @@ const medium = document.getElementById("medium");
 const term = document.getElementById("term");
 const library = document.getElementById("library");
 const count = document.getElementById("count");
+
+// Display matching papers
 
 function showPapers() {
   const query = search.value.trim().toLowerCase();
@@ -299,9 +447,10 @@ function showPapers() {
   });
 
   library.replaceChildren();
+
   count.textContent = results.length + " papers found";
 
-  if (!results.length) {
+  if (results.length === 0) {
     library.textContent = "No matching papers available.";
     return;
   }
@@ -315,7 +464,10 @@ function showPapers() {
 
     const details = document.createElement("p");
     details.textContent =
-      p.type + " | " + p.year + " | " + p.medium;
+      p.subject + " | " +
+      p.type + " | " +
+      p.year + " | " +
+      p.medium;
 
     const actions = document.createElement("div");
     actions.className = "actions";
@@ -340,12 +492,17 @@ function showPapers() {
   });
 }
 
+// Update results when filters change
+
 search.addEventListener("input", showPapers);
 subject.addEventListener("change", showPapers);
 medium.addEventListener("change", showPapers);
 term.addEventListener("change", showPapers);
 
+// Show all papers when the page opens
+
 showPapers();
+
 </script>
 
 </body>
