@@ -181,6 +181,11 @@ footer {
         <option value="ET">Engineering Technology</option>
         <option value="BST">Biosystems Technology</option>
         <option value="Agri">Agriculture Science</option>
+
+        <option value="Maths">Combined Maths</option>
+        <option value="Biology">Biology</option>
+        <option value="Chemistry">Chemistry</option>
+        <option value="Physics">Physics</option>
       </select>
 
       <select id="grade">
@@ -220,7 +225,11 @@ const names = {
   SFT: "Science for Technology",
   ET: "Engineering Technology",
   BST: "Biosystems Technology",
-  Agri: "Agriculture Science"
+  Agri: "Agriculture Science",
+  Maths: "Combined Maths",
+  Biology: "Biology",
+  Chemistry: "Chemistry",
+  Physics: "Physics"
 };
 
 const fileSubjects = {
@@ -228,7 +237,11 @@ const fileSubjects = {
   SFT: "SFT",
   ET: "ET",
   BST: "BST",
-  Agri: "Agri Science"
+  Agri: "Agri Science",
+  Maths: "Combined Maths",
+  Biology: "Biology",
+  Chemistry: "Chemistry",
+  Physics: "Physics"
 };
 
 const places = {
@@ -240,7 +253,22 @@ const places = {
   SB: "Sabaragamuwa Province",
   RC: "Richmond College",
   SC: "Southlands College",
-  M: "Mathugama Education Zone"
+  M: "Mathugama Education Zone",
+
+  BAN: "Bandaranayake College",
+  SIR: "Sirimavo Bandaranaike Vidyalaya",
+  SJ: "St. Joseph's Girls' College",
+  VIS: "Visakha Vidyalaya",
+  POW: "Princess Of Wales College",
+  ANA: "Ananda College",
+  NAL: "Nalanda College",
+  PIN: "Pinnawala Central College",
+  PUSH: "Pushpadana Girls' College",
+  ROY: "Royal College",
+  DEV: "Devi Balika Vidyalaya",
+  RATH: "Rathnavali Balika Vidyalaya",
+  MUS: "Musaeus College",
+  DS: "D.S. Senanayake College"
 };
 
 const ordinal = {
@@ -284,9 +312,7 @@ function addSpecial(subject, grade, term, year, medium, province, pdf) {
   });
 }
 
-/* Format
-Subject Grade Term Year:Place Year:Place
-*/
+/* PAPER DATA */
 
 const paperData = `
 // ICT
@@ -332,6 +358,26 @@ Agri 12 3 2024:NW 2024:S
 Agri 13 1 2018:S 2020:NW
 Agri 13 2 2020:NW 2020:S
 Agri 13 3 2025:SB 2026:SB
+
+// COMBINED MATHS
+Maths 12 1 2022:MUS 2023:NAL 2023:RATH
+Maths 12 2 2022:ANA 2022:ROY 2022:U
+Maths 12 3 2023:ANA 2024:NW 2024:S
+
+// BIOLOGY
+Biology 12 1 2023:BAN 2023:SIR 2023:SJ
+Biology 12 2 2021:VIS 2022:POW 2022:ROY
+Biology 12 3 2022:ANA 2023:S 2024:NW 2024:S
+
+// CHEMISTRY
+Chemistry 12 1 2023:NAL 2023:PIN 2023:PUSH 2023:ROY
+Chemistry 12 2 2022:DEV 2022:RATH 2022:U 2022:VIS
+Chemistry 12 3 2023:BAN 2024:NW 2024:S
+
+// PHYSICS
+Physics 12 1 2022:DS 2022:MUS 2023:NAL 2023:RATH 2023:SJ
+Physics 12 2 2019:NAL 2020:S 2022:DEV 2022:ROY
+Physics 12 3 2024:NW 2024:S 2025:NC
 `;
 
 paperData.trim().split("\n").forEach(line => {
@@ -354,7 +400,7 @@ paperData.trim().split("\n").forEach(line => {
   });
 });
 
-/* Existing files with different filenames */
+/* Existing ICT files */
 
 addSpecial(
   "ICT", 12, 3, 2023, "Unknown",
