@@ -167,6 +167,7 @@ footer {
   <h2>A/L Papers</h2>
 
   <section class="filters">
+
     <input
       id="search"
       type="search"
@@ -196,6 +197,12 @@ footer {
         <option value="Media">Media Studies</option>
         <option value="Political">Political Science</option>
         <option value="Sinhala">Sinhala</option>
+
+        <!-- COMMERCE -->
+        <option value="Accounting">Accounting</option>
+        <option value="Business">Business Studies</option>
+        <option value="Economics">Economics</option>
+
       </select>
 
       <select id="grade">
@@ -223,6 +230,7 @@ footer {
   </section>
 
   <h2>Paper Library</h2>
+
   <p id="count"></p>
   <div id="paperList"></div>
 </main>
@@ -231,6 +239,8 @@ footer {
 
 <script>
 const papers = [];
+
+/* SUBJECT NAMES */
 
 const names = {
   ICT: "Information and Communication Technology",
@@ -250,8 +260,14 @@ const names = {
   Home: "Home Economics",
   Media: "Media Studies",
   Political: "Political Science",
-  Sinhala: "Sinhala"
+  Sinhala: "Sinhala",
+
+  Accounting: "Accounting",
+  Business: "Business Studies",
+  Economics: "Economics"
 };
+
+/* SUBJECT NAMES IN PDF FILENAMES */
 
 const fileSubjects = {
   ICT: "ICT",
@@ -271,8 +287,14 @@ const fileSubjects = {
   Home: "Home Economics",
   Media: "Media Studies",
   Political: "Political Science",
-  Sinhala: "Sinhala"
+  Sinhala: "Sinhala",
+
+  Accounting: "Accounting",
+  Business: "Business Studies",
+  Economics: "Economics"
 };
+
+/* PROVINCES AND SCHOOLS */
 
 const places = {
   NW: "North Western Province",
@@ -286,6 +308,7 @@ const places = {
   RC: "Richmond College",
   SC: "Southlands College",
   M: "Mathugama Education Zone",
+  K: "Kalutara Education Zone",
 
   BAN: "Bandaranayake College",
   SIR: "Sirimavo Bandaranaike Vidyalaya",
@@ -313,6 +336,8 @@ const ordinal = {
   3: "3rd"
 };
 
+/* STANDARD PDF FILES */
+
 function addPaper(subject, grade, term, year, place) {
   const province = places[place];
 
@@ -336,7 +361,11 @@ function addPaper(subject, grade, term, year, place) {
   });
 }
 
-function addSpecial(subject, grade, term, year, medium, province, pdf) {
+/* SPECIAL PDF FILENAMES */
+
+function addSpecial(
+  subject, grade, term, year, medium, province, pdf
+) {
   papers.push({
     subject,
     grade,
@@ -444,7 +473,7 @@ Geography 12 1 2019:NW
 Geography 12 2 2020:S
 Geography 12 3 2019:S 2024:NW
 
-// HISTORY OF SRI LANKA
+// HISTORY
 History 12 1 2019:NW
 History 12 2 2020:NW
 History 12 3 2023:NW 2024:NW
@@ -474,14 +503,46 @@ Political 13 1 2018:S 2020:NW
 Political 13 2 2020:S
 Political 13 3 2025:NW 2026:NW
 
+// ACCOUNTING - GRADE 12
+Accounting 12 1 2019:NW
+Accounting 12 2 2018:NAL 2020:M
+Accounting 12 3 2019:S 2024:NW
+
+// ACCOUNTING - GRADE 13
+Accounting 13 1 2015:ANA 2018:S 2020:NW 2022:S
+Accounting 13 2 2016:ANA 2020:NW 2020:S
+Accounting 13 3 2025:K 2026:NW 2026:SB
+
+// BUSINESS STUDIES - GRADE 12
+Business 12 2 2020:M 2020:NW
+Business 12 3 2018:NAL 2019:S 2024:NW
+
+// BUSINESS STUDIES - GRADE 13
+Business 13 1 2018:S 2020:NW
+Business 13 2 2020:NW
+Business 13 3 2024:SB 2025:K 2025:SB 2026:NW
+
+// ECONOMICS - GRADE 12
+Economics 12 1 2018:VIS 2019:NW
+Economics 12 2 2018:DEV 2020:M
+Economics 12 3 2018:VIS 2024:NW
+
+// ECONOMICS - GRADE 13
+Economics 13 1 2018:DEV 2019:NW 2020:NW 2022:S
+Economics 13 2 2019:ROY 2020:NW
+Economics 13 3 2023:NW 2025:NW 2026:NW
+
 `;
+
+/* LOAD PAPER DATA */
 
 paperData.trim().split("\n").forEach(line => {
   line = line.trim();
 
   if (!line || line.startsWith("//")) return;
 
-  const [subject, grade, term, ...entries] = line.split(/\s+/);
+  const [subject, grade, term, ...entries] =
+    line.split(/\s+/);
 
   entries.forEach(entry => {
     const [year, place] = entry.split(":");
@@ -496,16 +557,24 @@ paperData.trim().split("\n").forEach(line => {
   });
 });
 
-/* SPECIAL FILENAMES */
+/* COMMERCE SPECIAL FILE */
 
-// Chemistry Grade 13
+addSpecial(
+  "Accounting", 13, 2, 2019, "Sinhala",
+  "Mathugama Education Zone",
+  "Grade 13 Accounting 2nd Term Test Paper Sinhala Medium 2019 (Mathugama Education Zone).pdf"
+);
+
+/* CHEMISTRY SPECIAL FILE */
+
 addSpecial(
   "Chemistry", 13, 2, 2021, "Sinhala",
   "Devi Balika Vidyalaya",
   "Grade 13 Chemistry 2nd Term Test Paper Sinhala Medium 2021 (Devi Balika Vidyalaya) – Question paper.pdf"
 );
 
-// ICT
+/* ICT SPECIAL FILES */
+
 addSpecial(
   "ICT", 12, 3, 2023, "Unknown",
   "Southern Province",
@@ -524,36 +593,37 @@ addSpecial(
   "ICT_13_S_2.pdf"
 );
 
-// ART Grade 12 - Tamil
+/* ART SPECIAL FILES */
+
 addSpecial(
   "Art", 12, 1, 2018, "Tamil",
   "North Western Province",
   "Grade 12 Art 1st Term Test Paper Tamil Medium 2018 (North Western Province).pdf"
 );
 
-// ART Grade 12 - Term 2
 addSpecial(
   "Art", 12, 2, 2020, "Sinhala",
   "",
   "Grade 12 Art 2nd Term Test Paper Sinhala Medium 2020 – Question paper.pdf"
 );
 
-// MEDIA STUDIES - Term 2
+/* MEDIA STUDIES SPECIAL FILE */
+
 addSpecial(
   "Media", 12, 2, 2020, "Sinhala",
   "Southern Province",
   "Grade 12 Media Studies 2nd Term Test Paper Sinhala Medium 2020 (Southern Province) – Question paper.pdf"
 );
 
-// POLITICAL SCIENCE - Answers
+/* POLITICAL SCIENCE ANSWERS */
+
 addSpecial(
   "Political", 12, 2, 2020, "Sinhala",
   "Answers",
   "Grade 12 Political Science 2nd Term Test Paper Sinhala Medium 2020 – Answers.pdf"
 );
 
-// SINHALA
-// These filenames do not specify the medium.
+/* SINHALA SPECIAL FILES */
 
 addSpecial(
   "Sinhala", 12, 2, 2020, "Unknown",
@@ -681,7 +751,9 @@ function render() {
     card.appendChild(fullName);
 
     const info = document.createElement("p");
-    info.textContent = `${p.medium} Medium · ${ordinal[p.term]} Term`;
+    info.textContent =
+      `${p.medium} Medium · ${ordinal[p.term]} Term`;
+
     card.appendChild(info);
 
     if (p.province) {
