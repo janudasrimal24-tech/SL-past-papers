@@ -174,6 +174,7 @@ footer {
     >
 
     <div class="filter-row">
+
       <select id="subject">
         <option value="">All Subjects</option>
         <option value="ICT">ICT</option>
@@ -181,7 +182,6 @@ footer {
         <option value="ET">Engineering Technology</option>
         <option value="BST">Biosystems Technology</option>
         <option value="Agri">Agriculture Science</option>
-
         <option value="Maths">Combined Maths</option>
         <option value="Biology">Biology</option>
         <option value="Chemistry">Chemistry</option>
@@ -207,6 +207,7 @@ footer {
         <option value="English">English</option>
         <option value="Unknown">Unknown</option>
       </select>
+
     </div>
   </section>
 
@@ -250,7 +251,9 @@ const places = {
   S: "Southern Province",
   W: "Western Province",
   U: "Uva Province",
+  E: "Eastern Province",
   SB: "Sabaragamuwa Province",
+
   RC: "Richmond College",
   SC: "Southlands College",
   M: "Mathugama Education Zone",
@@ -268,7 +271,11 @@ const places = {
   DEV: "Devi Balika Vidyalaya",
   RATH: "Rathnavali Balika Vidyalaya",
   MUS: "Musaeus College",
-  DS: "D.S. Senanayake College"
+  DS: "D.S. Senanayake College",
+
+  TAX: "Taxila Central College",
+  MAL: "Maliyadeva Balika College",
+  SEE: "Seethawaka National College"
 };
 
 const ordinal = {
@@ -359,25 +366,45 @@ Agri 13 1 2018:S 2020:NW
 Agri 13 2 2020:NW 2020:S
 Agri 13 3 2025:SB 2026:SB
 
-// COMBINED MATHS
+// Combined Maths Grade 12
 Maths 12 1 2022:MUS 2023:NAL 2023:RATH
 Maths 12 2 2022:ANA 2022:ROY 2022:U
 Maths 12 3 2023:ANA 2024:NW 2024:S
 
-// BIOLOGY
+// Combined Maths Grade 13
+Maths 13 1 2020:ROY 2023:ANA 2023:TAX
+Maths 13 2 2020:ROY 2022:DEV 2023:ROY 2024:ROY
+Maths 13 3 2024:NW 2025:NW 2026:ANA
+
+// Biology Grade 12
 Biology 12 1 2023:BAN 2023:SIR 2023:SJ
 Biology 12 2 2021:VIS 2022:POW 2022:ROY
 Biology 12 3 2022:ANA 2023:S 2024:NW 2024:S
 
-// CHEMISTRY
+// Biology Grade 13
+Biology 13 1 2021:VIS 2022:TAX 2023:ROY
+Biology 13 2 2021:ROY 2022:MAL 2024:ROY
+Biology 13 3 2023:NW 2025:E 2026:NW
+
+// Chemistry Grade 12
 Chemistry 12 1 2023:NAL 2023:PIN 2023:PUSH 2023:ROY
 Chemistry 12 2 2022:DEV 2022:RATH 2022:U 2022:VIS
 Chemistry 12 3 2023:BAN 2024:NW 2024:S
 
-// PHYSICS
+// Chemistry Grade 13
+Chemistry 13 1 2021:VIS 2023:ANA 2023:DEV 2023:NC
+Chemistry 13 2 2022:MAL 2022:SB 2023:ROY
+Chemistry 13 3 2024:NW 2025:NC 2026:ANA 2026:SB
+
+// Physics Grade 12
 Physics 12 1 2022:DS 2022:MUS 2023:NAL 2023:RATH 2023:SJ
 Physics 12 2 2019:NAL 2020:S 2022:DEV 2022:ROY
 Physics 12 3 2024:NW 2024:S 2025:NC
+
+// Physics Grade 13
+Physics 13 1 2023:ANA 2023:DEV 2023:NC 2023:SEE
+Physics 13 2 2022:MAL 2022:ROY 2024:ROY
+Physics 13 3 2025:S 2026:NW 2026:S 2026:W
 `;
 
 paperData.trim().split("\n").forEach(line => {
@@ -399,6 +426,14 @@ paperData.trim().split("\n").forEach(line => {
     );
   });
 });
+
+/* Chemistry Grade 13 - Special filename */
+
+addSpecial(
+  "Chemistry", 13, 2, 2021, "Sinhala",
+  "Devi Balika Vidyalaya",
+  "Grade 13 Chemistry 2nd Term Test Paper Sinhala Medium 2021 (Devi Balika Vidyalaya) – Question paper.pdf"
+);
 
 /* Existing ICT files */
 
