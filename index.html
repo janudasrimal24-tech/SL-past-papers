@@ -94,10 +94,6 @@ input, select {
   background: #16803c;
 }
 
-.actions a:hover {
-  opacity: 0.85;
-}
-
 #count {
   color: #475569;
 }
@@ -136,11 +132,11 @@ input, select {
     >
 
     <div class="selects">
-
       <select id="subject" aria-label="Subject">
         <option value="">All Subjects</option>
         <option value="ICT">ICT</option>
         <option value="SFT">SFT</option>
+        <option value="ET">ET</option>
       </select>
 
       <select id="medium" aria-label="Medium">
@@ -152,16 +148,13 @@ input, select {
 
       <select id="term" aria-label="Grade and term">
         <option value="">All Paper Types</option>
-
         <option value="Grade 12 Term 1">Grade 12 Term 1</option>
         <option value="Grade 12 Term 2">Grade 12 Term 2</option>
         <option value="Grade 12 Term 3">Grade 12 Term 3</option>
-
         <option value="Grade 13 Term 1">Grade 13 Term 1</option>
         <option value="Grade 13 Term 2">Grade 13 Term 2</option>
         <option value="Grade 13 Term 3">Grade 13 Term 3</option>
       </select>
-
     </div>
   </div>
 
@@ -171,253 +164,136 @@ input, select {
 </main>
 
 <script>
-const papers = [
+const papers = [];
 
-  // =========================
-  // GRADE 12 ICT - TERM 1
-  // =========================
+// Create filenames matching the uploaded PDFs.
+function add(subject, grade, term, year, province, filename, medium = "Sinhala") {
+  const ordinal = ["", "1st", "2nd", "3rd"][term];
 
-  {
-    subject: "ICT",
-    year: 2019,
-    medium: "Sinhala",
-    type: "Grade 12 Term 1",
-    pdf: "Grade 12 ICT 1st Term Test Paper Sinhala Medium 2019 (North Western Province).pdf"
-  },
-  {
-    subject: "ICT",
-    year: 2020,
-    medium: "Sinhala",
-    type: "Grade 12 Term 1",
-    pdf: "Grade 12 ICT 1st Term Test Paper Sinhala Medium 2020 (Richmond College).pdf"
-  },
-  {
-    subject: "ICT",
-    year: 2022,
-    medium: "Sinhala",
-    type: "Grade 12 Term 1",
-    pdf: "Grade 12 ICT 1st Term Test Paper Sinhala Medium 2022 (Southlands College).pdf"
-  },
+  const pdf = filename ||
+    `Grade ${grade} ${subject} ${ordinal} Term Test Paper ${medium} Medium ${year} (${province}).pdf`;
 
-  // =========================
-  // GRADE 12 ICT - TERM 2
-  // =========================
+  papers.push({
+    subject,
+    year,
+    medium,
+    type: `Grade ${grade} Term ${term}`,
+    pdf
+  });
+}
 
-  {
-    subject: "ICT",
-    year: 2020,
-    medium: "Sinhala",
-    type: "Grade 12 Term 2",
-    pdf: "Grade 12 ICT 2nd Term Test Paper Sinhala Medium 2020 (Mathugama Education Zone) – Question paper.pdf"
-  },
-  {
-    subject: "ICT",
-    year: 2020,
-    medium: "Sinhala",
-    type: "Grade 12 Term 2",
-    pdf: "Grade 12 ICT 2nd Term Test Paper Sinhala Medium 2020 (North Western Province).pdf"
-  },
-  {
-    subject: "ICT",
-    year: 2020,
-    medium: "Sinhala",
-    type: "Grade 12 Term 2",
-    pdf: "Grade 12 ICT 2nd Term Test Paper Sinhala Medium 2020 (Southern Province).pdf"
-  },
+// =====================================
+// GRADE 12 ICT
+// =====================================
 
-  // =========================
-  // GRADE 12 ICT - TERM 3
-  // =========================
+// Term 1
+add("ICT", 12, 1, 2019, "North Western Province");
+add("ICT", 12, 1, 2020, "Richmond College");
+add("ICT", 12, 1, 2022, "Southlands College");
 
-  {
-    subject: "ICT",
-    year: 2026,
-    medium: "Sinhala",
-    type: "Grade 12 Term 3",
-    pdf: "Grade 12 ICT 3rd Term Test Paper Sinhala Medium 2026 (Western Province).pdf"
-  },
-  {
-    subject: "ICT",
-    year: 2023,
-    medium: "Unknown",
-    type: "Grade 12 Term 3",
-    pdf: "Grade 12 southern Province ICT 3rd Term Test Paper 2023.pdf"
-  },
+// Term 2
+add("ICT", 12, 2, 2020, "Mathugama Education Zone",
+  "Grade 12 ICT 2nd Term Test Paper Sinhala Medium 2020 (Mathugama Education Zone) – Question paper.pdf"
+);
+add("ICT", 12, 2, 2020, "North Western Province");
+add("ICT", 12, 2, 2020, "Southern Province");
 
-  // =========================
-  // GRADE 13 ICT - TERM 1
-  // =========================
+// Term 3
+add("ICT", 12, 3, 2026, "Western Province");
+add("ICT", 12, 3, 2023, "Southern Province",
+  "Grade 12 southern Province ICT 3rd Term Test Paper 2023.pdf",
+  "Unknown"
+);
 
-  {
-    subject: "ICT",
-    year: 2019,
-    medium: "Sinhala",
-    type: "Grade 13 Term 1",
-    pdf: "Grade 13 ICT 1st Term Test Paper Sinhala Medium 2019 (North Western Province).pdf"
-  },
-  {
-    subject: "ICT",
-    year: 2020,
-    medium: "Sinhala",
-    type: "Grade 13 Term 1",
-    pdf: "Grade 13 ICT 1st Term Test Paper Sinhala Medium 2020 (North Western Province).pdf"
-  },
-  {
-    subject: "ICT",
-    year: 2018,
-    medium: "Sinhala",
-    type: "Grade 13 Term 1",
-    pdf: "sg13_ict_3rd 1_tp_southern_2018.pdf"
-  },
+// =====================================
+// GRADE 13 ICT
+// =====================================
 
-  // =========================
-  // GRADE 13 ICT - TERM 2
-  // =========================
+// Term 1
+add("ICT", 13, 1, 2019, "North Western Province");
+add("ICT", 13, 1, 2020, "North Western Province");
+add("ICT", 13, 1, 2018, "Southern Province",
+  "sg13_ict_3rd 1_tp_southern_2018.pdf"
+);
 
-  {
-    subject: "ICT",
-    year: 2020,
-    medium: "Sinhala",
-    type: "Grade 13 Term 2",
-    pdf: "Grade 13 ICT 2nd Term Test Paper Sinhala Medium 2020 (Southern Province).pdf"
-  },
-  {
-    subject: "ICT",
-    year: 2018,
-    medium: "Sinhala",
-    type: "Grade 13 Term 2",
-    pdf: "ICT_13_S_2.pdf"
-  },
+// Term 2
+add("ICT", 13, 2, 2020, "Southern Province");
+add("ICT", 13, 2, 2018, "Southern Province",
+  "ICT_13_S_2.pdf"
+);
 
-  // =========================
-  // GRADE 13 ICT - TERM 3
-  // =========================
+// Term 3
+add("ICT", 13, 3, 2024, "Uva Province");
+add("ICT", 13, 3, 2026, "North Western Province");
+add("ICT", 13, 3, 2026, "Southern Province");
 
-  {
-    subject: "ICT",
-    year: 2024,
-    medium: "Sinhala",
-    type: "Grade 13 Term 3",
-    pdf: "Grade 13 ICT 3rd Term Test Paper Sinhala Medium 2024 (Uva Province).pdf"
-  },
-  {
-    subject: "ICT",
-    year: 2026,
-    medium: "Sinhala",
-    type: "Grade 13 Term 3",
-    pdf: "Grade 13 ICT 3rd Term Test Paper Sinhala Medium 2026 (North Western Province).pdf"
-  },
-  {
-    subject: "ICT",
-    year: 2026,
-    medium: "Sinhala",
-    type: "Grade 13 Term 3",
-    pdf: "Grade 13 ICT 3rd Term Test Paper Sinhala Medium 2026 (Southern Province).pdf"
-  },
+// =====================================
+// GRADE 12 SFT
+// =====================================
 
-  // =========================
-  // GRADE 12 SFT - TERM 1
-  // =========================
-  // Add Grade 12 SFT Term 1 PDFs here later.
+// Term 2
+add("SFT", 12, 2, 2020, "Mathugama Education Zone",
+  "Grade 12 SFT 2nd Term Test Paper Sinhala Medium 2020 (Mathugama Education Zone) – Question paper.pdf"
+);
+add("SFT", 12, 2, 2020, "Southern Province");
 
-  // =========================
-  // GRADE 12 SFT - TERM 2
-  // =========================
+// Term 3
+add("SFT", 12, 3, 2017, "North Central Province");
+add("SFT", 12, 3, 2019, "Southern Province");
+add("SFT", 12, 3, 2023, "North Western Province");
 
-  {
-    subject: "SFT",
-    year: 2020,
-    medium: "Sinhala",
-    type: "Grade 12 Term 2",
-    pdf: "Grade 12 SFT 2nd Term Test Paper Sinhala Medium 2020 (Mathugama Education Zone) – Question paper.pdf"
-  },
-  {
-    subject: "SFT",
-    year: 2020,
-    medium: "Sinhala",
-    type: "Grade 12 Term 2",
-    pdf: "Grade 12 SFT 2nd Term Test Paper Sinhala Medium 2020 (Southern Province).pdf"
-  },
+// =====================================
+// GRADE 13 SFT
+// =====================================
 
-  // =========================
-  // GRADE 12 SFT - TERM 3
-  // =========================
+// Term 1
+add("SFT", 13, 1, 2020, "North Western Province");
 
-  {
-    subject: "SFT",
-    year: 2017,
-    medium: "Sinhala",
-    type: "Grade 12 Term 3",
-    pdf: "Grade 12 SFT 3rd Term Test Paper Sinhala Medium 2017 (North Central Province).pdf"
-  },
-  {
-    subject: "SFT",
-    year: 2019,
-    medium: "Sinhala",
-    type: "Grade 12 Term 3",
-    pdf: "Grade 12 SFT 3rd Term Test Paper Sinhala Medium 2019 (Southern Province).pdf"
-  },
-  {
-    subject: "SFT",
-    year: 2023,
-    medium: "Sinhala",
-    type: "Grade 12 Term 3",
-    pdf: "Grade 12 SFT 3rd Term Test Paper Sinhala Medium 2023 (North Western Province).pdf"
-  },
+// Term 2
+add("SFT", 13, 2, 2020, "Southern Province");
 
-  // =========================
-  // GRADE 13 SFT - TERM 1
-  // =========================
+// Term 3
+add("SFT", 13, 3, 2026, "North Western Province");
+add("SFT", 13, 3, 2026, "Sabaragamuwa Province");
+add("SFT", 13, 3, 2026, "Southern Province");
 
-  {
-    subject: "SFT",
-    year: 2020,
-    medium: "Sinhala",
-    type: "Grade 13 Term 1",
-    pdf: "Grade 13 SFT 1st Term Test Paper Sinhala Medium 2020 (North Western Province).pdf"
-  },
+// =====================================
+// GRADE 12 ET
+// =====================================
 
-  // =========================
-  // GRADE 13 SFT - TERM 2
-  // =========================
+// Term 1
+add("ET", 12, 1, 2019, "North Western Province");
 
-  {
-    subject: "SFT",
-    year: 2020,
-    medium: "Sinhala",
-    type: "Grade 13 Term 2",
-    pdf: "Grade 13 SFT 2nd Term Test Paper Sinhala Medium 2020 (Southern Province).pdf"
-  },
+// Term 2
+add("ET", 12, 2, 2020, "Mathugama Education Zone",
+  "Grade 12 ET 2nd Term Test Paper Sinhala Medium 2020 (Mathugama Education Zone) – Question paper.pdf"
+);
+add("ET", 12, 2, 2020, "North Western Province");
 
-  // =========================
-  // GRADE 13 SFT - TERM 3
-  // =========================
+// Term 3
+add("ET", 12, 3, 2024, "North Western Province");
+add("ET", 12, 3, 2024, "Southern Province");
 
-  {
-    subject: "SFT",
-    year: 2026,
-    medium: "Sinhala",
-    type: "Grade 13 Term 3",
-    pdf: "Grade 13 SFT 3rd Term Test Paper Sinhala Medium 2026 (North Western Province).pdf"
-  },
-  {
-    subject: "SFT",
-    year: 2026,
-    medium: "Sinhala",
-    type: "Grade 13 Term 3",
-    pdf: "Grade 13 SFT 3rd Term Test Paper Sinhala Medium 2026 (Sabaragamuwa Province).pdf"
-  },
-  {
-    subject: "SFT",
-    year: 2026,
-    medium: "Sinhala",
-    type: "Grade 13 Term 3",
-    pdf: "Grade 13 SFT 3rd Term Test Paper Sinhala Medium 2026 (Southern Province).pdf"
-  }
+// =====================================
+// GRADE 13 ET
+// =====================================
 
-];
+// Term 1
+add("ET", 13, 1, 2018, "Southern Province");
+add("ET", 13, 1, 2019, "North Western Province");
+add("ET", 13, 1, 2020, "North Western Province");
 
-// Get page elements
+// Term 2
+add("ET", 13, 2, 2020, "North Western Province");
+add("ET", 13, 2, 2020, "Southern Province");
+
+// Term 3
+add("ET", 13, 3, 2026, "North Western Province");
+add("ET", 13, 3, 2026, "Southern Province");
+
+// =====================================
+// FILTERS AND PAPER DISPLAY
+// =====================================
 
 const search = document.getElementById("search");
 const subject = document.getElementById("subject");
@@ -425,8 +301,6 @@ const medium = document.getElementById("medium");
 const term = document.getElementById("term");
 const library = document.getElementById("library");
 const count = document.getElementById("count");
-
-// Display matching papers
 
 function showPapers() {
   const query = search.value.trim().toLowerCase();
@@ -447,7 +321,6 @@ function showPapers() {
   });
 
   library.replaceChildren();
-
   count.textContent = results.length + " papers found";
 
   if (results.length === 0) {
@@ -492,17 +365,12 @@ function showPapers() {
   });
 }
 
-// Update results when filters change
-
 search.addEventListener("input", showPapers);
 subject.addEventListener("change", showPapers);
 medium.addEventListener("change", showPapers);
 term.addEventListener("change", showPapers);
 
-// Show all papers when the page opens
-
 showPapers();
-
 </script>
 
 </body>
