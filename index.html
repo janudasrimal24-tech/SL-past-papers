@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SL Past Papers</title>
+
+<title>SL Past Papers | A/L Paper Library</title>
 
 <style>
 * {
@@ -20,91 +21,132 @@ body {
 header {
   background: #1746a2;
   color: white;
+  padding: 40px 20px;
   text-align: center;
-  padding: 35px 15px;
 }
 
 header h1 {
-  margin: 0 0 12px;
+  margin: 0 0 15px;
   font-size: 38px;
 }
 
 header p {
   margin: 0;
-  font-size: 18px;
+  font-size: 19px;
 }
 
 main {
-  max-width: 1100px;
+  max-width: 1320px;
   margin: auto;
-  padding: 22px;
+  padding: 28px 20px;
 }
 
-.filters, .card {
+h2 {
+  margin: 22px 0;
+}
+
+.filters {
   background: white;
-  padding: 20px;
-  border-radius: 14px;
-  margin-bottom: 16px;
+  border-radius: 16px;
+  padding: 22px;
 }
 
 input, select {
   width: 100%;
-  padding: 13px;
+  padding: 14px;
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 16px;
+  border-radius: 9px;
   background: white;
+  color: #172033;
+  font-size: 16px;
 }
 
-.selects {
+.filter-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
   margin-top: 12px;
 }
 
+#paperList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
 .card {
-  border: 1px solid #dbe3ed;
-  overflow-wrap: anywhere;
+  background: white;
+  border-radius: 15px;
+  padding: 22px;
+  box-shadow: 0 3px 12px #0000000d;
 }
 
 .card h3 {
-  margin: 0 0 10px;
+  margin: 12px 0;
+  font-size: 21px;
 }
 
 .card p {
+  margin: 8px 0;
   color: #475569;
+}
+
+.badge {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1746a2;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
 }
 
 .actions {
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
 }
 
-.actions a {
+.btn {
+  display: inline-block;
   background: #1746a2;
   color: white;
-  text-decoration: none;
-  padding: 11px 18px;
+  padding: 11px 15px;
   border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
 }
 
-.actions .download {
+.download {
   background: #16803c;
+}
+
+.btn:hover {
+  opacity: .85;
 }
 
 #count {
   color: #475569;
+  margin-bottom: 16px;
 }
 
-@media (max-width: 650px) {
-  .selects {
-    grid-template-columns: 1fr;
-  }
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #64748b;
+}
 
-  main {
-    padding: 14px;
+@media (max-width: 800px) {
+  .filter-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-row {
+    grid-template-columns: 1fr;
   }
 
   header h1 {
@@ -124,223 +166,293 @@ input, select {
 <main>
   <h2>A/L Papers</h2>
 
-  <div class="filters">
+  <section class="filters">
     <input
       id="search"
-      placeholder="Search subjects or papers"
-      aria-label="Search papers"
+      type="search"
+      placeholder="Search subject, year or paper..."
     >
 
-    <div class="selects">
-      <select id="subject" aria-label="Subject">
+    <div class="filter-row">
+      <select id="subject">
         <option value="">All Subjects</option>
         <option value="ICT">ICT</option>
         <option value="SFT">SFT</option>
-        <option value="ET">ET</option>
+        <option value="ET">Engineering Technology</option>
+        <option value="BST">Biosystems Technology</option>
+        <option value="Agri">Agriculture Science</option>
       </select>
 
-      <select id="medium" aria-label="Medium">
+      <select id="grade">
+        <option value="">All Grades</option>
+        <option value="12">Grade 12</option>
+        <option value="13">Grade 13</option>
+      </select>
+
+      <select id="term">
+        <option value="">All Terms</option>
+        <option value="1">1st Term</option>
+        <option value="2">2nd Term</option>
+        <option value="3">3rd Term</option>
+      </select>
+
+      <select id="medium">
         <option value="">All Mediums</option>
         <option value="Sinhala">Sinhala</option>
         <option value="English">English</option>
-        <option value="Tamil">Tamil</option>
-      </select>
-
-      <select id="term" aria-label="Grade and term">
-        <option value="">All Paper Types</option>
-        <option value="Grade 12 Term 1">Grade 12 Term 1</option>
-        <option value="Grade 12 Term 2">Grade 12 Term 2</option>
-        <option value="Grade 12 Term 3">Grade 12 Term 3</option>
-        <option value="Grade 13 Term 1">Grade 13 Term 1</option>
-        <option value="Grade 13 Term 2">Grade 13 Term 2</option>
-        <option value="Grade 13 Term 3">Grade 13 Term 3</option>
+        <option value="Unknown">Unknown</option>
       </select>
     </div>
-  </div>
+  </section>
 
   <h2>Paper Library</h2>
   <p id="count"></p>
-  <div id="library"></div>
+  <div id="paperList"></div>
 </main>
+
+<footer>SL Past Papers</footer>
 
 <script>
 const papers = [];
 
-// Create filenames matching the uploaded PDFs.
-function add(subject, grade, term, year, province, filename, medium = "Sinhala") {
-  const ordinal = ["", "1st", "2nd", "3rd"][term];
+const names = {
+  ICT: "Information and Communication Technology",
+  SFT: "Science for Technology",
+  ET: "Engineering Technology",
+  BST: "Biosystems Technology",
+  Agri: "Agriculture Science"
+};
 
-  const pdf = filename ||
-    `Grade ${grade} ${subject} ${ordinal} Term Test Paper ${medium} Medium ${year} (${province}).pdf`;
+const fileSubjects = {
+  ICT: "ICT",
+  SFT: "SFT",
+  ET: "ET",
+  BST: "BST",
+  Agri: "Agri Science"
+};
+
+const places = {
+  NW: "North Western Province",
+  NC: "North Central Province",
+  S: "Southern Province",
+  W: "Western Province",
+  U: "Uva Province",
+  SB: "Sabaragamuwa Province",
+  RC: "Richmond College",
+  SC: "Southlands College",
+  M: "Mathugama Education Zone"
+};
+
+const ordinal = {
+  1: "1st",
+  2: "2nd",
+  3: "3rd"
+};
+
+function addPaper(subject, grade, term, year, place) {
+  const province = places[place];
+
+  const suffix = place === "M"
+    ? " – Question paper"
+    : "";
+
+  const pdf =
+    `Grade ${grade} ${fileSubjects[subject]} ` +
+    `${ordinal[term]} Term Test Paper Sinhala Medium ` +
+    `${year} (${province})${suffix}.pdf`;
 
   papers.push({
     subject,
+    grade,
+    term,
     year,
-    medium,
-    type: `Grade ${grade} Term ${term}`,
+    medium: "Sinhala",
+    province,
     pdf
   });
 }
 
-// =====================================
-// GRADE 12 ICT
-// =====================================
+function addSpecial(subject, grade, term, year, medium, province, pdf) {
+  papers.push({
+    subject,
+    grade,
+    term,
+    year,
+    medium,
+    province,
+    pdf
+  });
+}
 
-// Term 1
-add("ICT", 12, 1, 2019, "North Western Province");
-add("ICT", 12, 1, 2020, "Richmond College");
-add("ICT", 12, 1, 2022, "Southlands College");
+/* Format
+Subject Grade Term Year:Place Year:Place
+*/
 
-// Term 2
-add("ICT", 12, 2, 2020, "Mathugama Education Zone",
-  "Grade 12 ICT 2nd Term Test Paper Sinhala Medium 2020 (Mathugama Education Zone) – Question paper.pdf"
+const paperData = `
+// ICT
+ICT 12 1 2019:NW 2020:RC 2022:SC
+ICT 12 2 2020:M 2020:NW 2020:S
+ICT 12 3 2026:W
+
+ICT 13 1 2019:NW 2020:NW
+ICT 13 2 2020:S
+ICT 13 3 2024:U 2026:NW 2026:S
+
+// SFT
+SFT 12 2 2020:M 2020:S
+SFT 12 3 2017:NC 2019:S 2023:NW
+
+SFT 13 1 2020:NW
+SFT 13 2 2020:S
+SFT 13 3 2026:NW 2026:SB 2026:S
+
+// Engineering Technology
+ET 12 1 2019:NW
+ET 12 2 2020:M 2020:NW
+ET 12 3 2024:NW 2024:S
+
+ET 13 1 2018:S 2019:NW 2020:NW
+ET 13 2 2020:NW 2020:S
+ET 13 3 2026:NW 2026:S
+
+// BST
+BST 12 1 2019:NW
+BST 12 2 2020:M 2020:S
+BST 12 3 2019:S 2024:NW 2024:S
+
+BST 13 1 2018:S 2019:NW
+BST 13 2 2020:S
+BST 13 3 2025:NC 2026:SB 2026:W
+
+// Agriculture Science
+Agri 12 1 2019:NW
+Agri 12 2 2020:M 2020:S
+Agri 12 3 2024:NW 2024:S
+
+Agri 13 1 2018:S 2020:NW
+Agri 13 2 2020:NW 2020:S
+Agri 13 3 2025:SB 2026:SB
+`;
+
+paperData.trim().split("\n").forEach(line => {
+  line = line.trim();
+
+  if (!line || line.startsWith("//")) return;
+
+  const [subject, grade, term, ...entries] = line.split(/\s+/);
+
+  entries.forEach(entry => {
+    const [year, place] = entry.split(":");
+
+    addPaper(
+      subject,
+      Number(grade),
+      Number(term),
+      Number(year),
+      place
+    );
+  });
+});
+
+/* Existing files with different filenames */
+
+addSpecial(
+  "ICT", 12, 3, 2023, "Unknown",
+  "Southern Province",
+  "Grade 12 southern Province ICT 3rd Term Test Paper 2023.pdf"
 );
-add("ICT", 12, 2, 2020, "North Western Province");
-add("ICT", 12, 2, 2020, "Southern Province");
 
-// Term 3
-add("ICT", 12, 3, 2026, "Western Province");
-add("ICT", 12, 3, 2023, "Southern Province",
-  "Grade 12 southern Province ICT 3rd Term Test Paper 2023.pdf",
-  "Unknown"
-);
-
-// =====================================
-// GRADE 13 ICT
-// =====================================
-
-// Term 1
-add("ICT", 13, 1, 2019, "North Western Province");
-add("ICT", 13, 1, 2020, "North Western Province");
-add("ICT", 13, 1, 2018, "Southern Province",
+addSpecial(
+  "ICT", 13, 1, 2018, "Unknown",
+  "Southern Province",
   "sg13_ict_3rd 1_tp_southern_2018.pdf"
 );
 
-// Term 2
-add("ICT", 13, 2, 2020, "Southern Province");
-add("ICT", 13, 2, 2018, "Southern Province",
+addSpecial(
+  "ICT", 13, 2, 2018, "Unknown",
+  "",
   "ICT_13_S_2.pdf"
 );
 
-// Term 3
-add("ICT", 13, 3, 2024, "Uva Province");
-add("ICT", 13, 3, 2026, "North Western Province");
-add("ICT", 13, 3, 2026, "Southern Province");
-
-// =====================================
-// GRADE 12 SFT
-// =====================================
-
-// Term 2
-add("SFT", 12, 2, 2020, "Mathugama Education Zone",
-  "Grade 12 SFT 2nd Term Test Paper Sinhala Medium 2020 (Mathugama Education Zone) – Question paper.pdf"
-);
-add("SFT", 12, 2, 2020, "Southern Province");
-
-// Term 3
-add("SFT", 12, 3, 2017, "North Central Province");
-add("SFT", 12, 3, 2019, "Southern Province");
-add("SFT", 12, 3, 2023, "North Western Province");
-
-// =====================================
-// GRADE 13 SFT
-// =====================================
-
-// Term 1
-add("SFT", 13, 1, 2020, "North Western Province");
-
-// Term 2
-add("SFT", 13, 2, 2020, "Southern Province");
-
-// Term 3
-add("SFT", 13, 3, 2026, "North Western Province");
-add("SFT", 13, 3, 2026, "Sabaragamuwa Province");
-add("SFT", 13, 3, 2026, "Southern Province");
-
-// =====================================
-// GRADE 12 ET
-// =====================================
-
-// Term 1
-add("ET", 12, 1, 2019, "North Western Province");
-
-// Term 2
-add("ET", 12, 2, 2020, "Mathugama Education Zone",
-  "Grade 12 ET 2nd Term Test Paper Sinhala Medium 2020 (Mathugama Education Zone) – Question paper.pdf"
-);
-add("ET", 12, 2, 2020, "North Western Province");
-
-// Term 3
-add("ET", 12, 3, 2024, "North Western Province");
-add("ET", 12, 3, 2024, "Southern Province");
-
-// =====================================
-// GRADE 13 ET
-// =====================================
-
-// Term 1
-add("ET", 13, 1, 2018, "Southern Province");
-add("ET", 13, 1, 2019, "North Western Province");
-add("ET", 13, 1, 2020, "North Western Province");
-
-// Term 2
-add("ET", 13, 2, 2020, "North Western Province");
-add("ET", 13, 2, 2020, "Southern Province");
-
-// Term 3
-add("ET", 13, 3, 2026, "North Western Province");
-add("ET", 13, 3, 2026, "Southern Province");
-
-// =====================================
-// FILTERS AND PAPER DISPLAY
-// =====================================
+/* Display and filtering */
 
 const search = document.getElementById("search");
 const subject = document.getElementById("subject");
-const medium = document.getElementById("medium");
+const grade = document.getElementById("grade");
 const term = document.getElementById("term");
-const library = document.getElementById("library");
+const medium = document.getElementById("medium");
+const paperList = document.getElementById("paperList");
 const count = document.getElementById("count");
 
-function showPapers() {
+function render() {
   const query = search.value.trim().toLowerCase();
 
-  const results = papers.filter(p => {
+  const filtered = papers.filter(p => {
     const text = [
       p.subject,
+      names[p.subject],
+      p.grade,
       p.year,
       p.medium,
-      p.type,
+      p.province,
+      ordinal[p.term],
+      `Grade ${p.grade}`,
+      `Term ${p.term}`,
       p.pdf
     ].join(" ").toLowerCase();
 
-    return text.includes(query)
-      && (!subject.value || p.subject === subject.value)
-      && (!medium.value || p.medium === medium.value)
-      && (!term.value || p.type === term.value);
+    return (
+      text.includes(query) &&
+      (!subject.value || p.subject === subject.value) &&
+      (!grade.value || p.grade === Number(grade.value)) &&
+      (!term.value || p.term === Number(term.value)) &&
+      (!medium.value || p.medium === medium.value)
+    );
   });
 
-  library.replaceChildren();
-  count.textContent = results.length + " papers found";
+  filtered.sort((a, b) =>
+    a.subject.localeCompare(b.subject) ||
+    a.grade - b.grade ||
+    a.term - b.term ||
+    b.year - a.year
+  );
 
-  if (results.length === 0) {
-    library.textContent = "No matching papers available.";
+  paperList.replaceChildren();
+  count.textContent = `${filtered.length} papers found`;
+
+  if (!filtered.length) {
+    const message = document.createElement("p");
+    message.textContent = "No matching papers available.";
+    paperList.appendChild(message);
     return;
   }
 
-  results.forEach(p => {
+  filtered.forEach(p => {
     const card = document.createElement("article");
     card.className = "card";
 
-    const title = document.createElement("h3");
-    title.textContent = p.pdf.replace(/\.pdf$/i, "");
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = `Grade ${p.grade} · Term ${p.term}`;
+    card.appendChild(badge);
 
-    const details = document.createElement("p");
-    details.textContent =
-      p.subject + " | " +
-      p.type + " | " +
-      p.year + " | " +
-      p.medium;
+    const title = document.createElement("h3");
+    title.textContent = `${p.subject} - ${p.year}`;
+    card.appendChild(title);
+
+    const fullName = document.createElement("p");
+    fullName.textContent = names[p.subject];
+    card.appendChild(fullName);
+
+    const info = document.createElement("p");
+    info.textContent = `${p.medium} Medium · ${ordinal[p.term]} Term`;
+    card.appendChild(info);
+
+    if (p.province) {
+      const place = document.createElement("p");
+      place.textContent = p.province;
+      card.appendChild(place);
+    }
 
     const actions = document.createElement("div");
     actions.className = "actions";
@@ -348,29 +460,31 @@ function showPapers() {
     const url = "./" + encodeURIComponent(p.pdf);
 
     const open = document.createElement("a");
+    open.className = "btn";
     open.href = url;
     open.target = "_blank";
     open.rel = "noopener";
     open.textContent = "Open PDF";
 
     const download = document.createElement("a");
+    download.className = "btn download";
     download.href = url;
     download.download = p.pdf;
-    download.className = "download";
     download.textContent = "Download PDF";
 
     actions.append(open, download);
-    card.append(title, details, actions);
-    library.append(card);
+    card.appendChild(actions);
+    paperList.appendChild(card);
   });
 }
 
-search.addEventListener("input", showPapers);
-subject.addEventListener("change", showPapers);
-medium.addEventListener("change", showPapers);
-term.addEventListener("change", showPapers);
+search.addEventListener("input", render);
 
-showPapers();
+[subject, grade, term, medium].forEach(element => {
+  element.addEventListener("change", render);
+});
+
+render();
 </script>
 
 </body>
