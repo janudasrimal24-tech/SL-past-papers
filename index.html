@@ -177,15 +177,25 @@ footer {
 
       <select id="subject">
         <option value="">All Subjects</option>
+
         <option value="ICT">ICT</option>
         <option value="SFT">SFT</option>
         <option value="ET">Engineering Technology</option>
         <option value="BST">Biosystems Technology</option>
         <option value="Agri">Agriculture Science</option>
+
         <option value="Maths">Combined Maths</option>
         <option value="Biology">Biology</option>
         <option value="Chemistry">Chemistry</option>
         <option value="Physics">Physics</option>
+
+        <option value="Art">Art</option>
+        <option value="Geography">Geography</option>
+        <option value="History">History of Sri Lanka</option>
+        <option value="Home">Home Economics</option>
+        <option value="Media">Media Studies</option>
+        <option value="Political">Political Science</option>
+        <option value="Sinhala">Sinhala</option>
       </select>
 
       <select id="grade">
@@ -205,6 +215,7 @@ footer {
         <option value="">All Mediums</option>
         <option value="Sinhala">Sinhala</option>
         <option value="English">English</option>
+        <option value="Tamil">Tamil</option>
         <option value="Unknown">Unknown</option>
       </select>
 
@@ -227,10 +238,19 @@ const names = {
   ET: "Engineering Technology",
   BST: "Biosystems Technology",
   Agri: "Agriculture Science",
+
   Maths: "Combined Maths",
   Biology: "Biology",
   Chemistry: "Chemistry",
-  Physics: "Physics"
+  Physics: "Physics",
+
+  Art: "Art",
+  Geography: "Geography",
+  History: "History of Sri Lanka",
+  Home: "Home Economics",
+  Media: "Media Studies",
+  Political: "Political Science",
+  Sinhala: "Sinhala"
 };
 
 const fileSubjects = {
@@ -239,10 +259,19 @@ const fileSubjects = {
   ET: "ET",
   BST: "BST",
   Agri: "Agri Science",
+
   Maths: "Combined Maths",
   Biology: "Biology",
   Chemistry: "Chemistry",
-  Physics: "Physics"
+  Physics: "Physics",
+
+  Art: "Art",
+  Geography: "Geography",
+  History: "History of Sri Lanka",
+  Home: "Home Economics",
+  Media: "Media Studies",
+  Political: "Political Science",
+  Sinhala: "Sinhala"
 };
 
 const places = {
@@ -322,6 +351,7 @@ function addSpecial(subject, grade, term, year, medium, province, pdf) {
 /* PAPER DATA */
 
 const paperData = `
+
 // ICT
 ICT 12 1 2019:NW 2020:RC 2022:SC
 ICT 12 2 2020:M 2020:NW 2020:S
@@ -339,7 +369,7 @@ SFT 13 1 2020:NW
 SFT 13 2 2020:S
 SFT 13 3 2026:NW 2026:SB 2026:S
 
-// Engineering Technology
+// ENGINEERING TECHNOLOGY
 ET 12 1 2019:NW
 ET 12 2 2020:M 2020:NW
 ET 12 3 2024:NW 2024:S
@@ -357,7 +387,7 @@ BST 13 1 2018:S 2019:NW
 BST 13 2 2020:S
 BST 13 3 2025:NC 2026:SB 2026:W
 
-// Agriculture Science
+// AGRICULTURE SCIENCE
 Agri 12 1 2019:NW
 Agri 12 2 2020:M 2020:S
 Agri 12 3 2024:NW 2024:S
@@ -366,45 +396,84 @@ Agri 13 1 2018:S 2020:NW
 Agri 13 2 2020:NW 2020:S
 Agri 13 3 2025:SB 2026:SB
 
-// Combined Maths Grade 12
+// COMBINED MATHS
 Maths 12 1 2022:MUS 2023:NAL 2023:RATH
 Maths 12 2 2022:ANA 2022:ROY 2022:U
 Maths 12 3 2023:ANA 2024:NW 2024:S
 
-// Combined Maths Grade 13
 Maths 13 1 2020:ROY 2023:ANA 2023:TAX
 Maths 13 2 2020:ROY 2022:DEV 2023:ROY 2024:ROY
 Maths 13 3 2024:NW 2025:NW 2026:ANA
 
-// Biology Grade 12
+// BIOLOGY
 Biology 12 1 2023:BAN 2023:SIR 2023:SJ
 Biology 12 2 2021:VIS 2022:POW 2022:ROY
 Biology 12 3 2022:ANA 2023:S 2024:NW 2024:S
 
-// Biology Grade 13
 Biology 13 1 2021:VIS 2022:TAX 2023:ROY
 Biology 13 2 2021:ROY 2022:MAL 2024:ROY
 Biology 13 3 2023:NW 2025:E 2026:NW
 
-// Chemistry Grade 12
+// CHEMISTRY
 Chemistry 12 1 2023:NAL 2023:PIN 2023:PUSH 2023:ROY
 Chemistry 12 2 2022:DEV 2022:RATH 2022:U 2022:VIS
 Chemistry 12 3 2023:BAN 2024:NW 2024:S
 
-// Chemistry Grade 13
 Chemistry 13 1 2021:VIS 2023:ANA 2023:DEV 2023:NC
 Chemistry 13 2 2022:MAL 2022:SB 2023:ROY
 Chemistry 13 3 2024:NW 2025:NC 2026:ANA 2026:SB
 
-// Physics Grade 12
+// PHYSICS
 Physics 12 1 2022:DS 2022:MUS 2023:NAL 2023:RATH 2023:SJ
 Physics 12 2 2019:NAL 2020:S 2022:DEV 2022:ROY
 Physics 12 3 2024:NW 2024:S 2025:NC
 
-// Physics Grade 13
 Physics 13 1 2023:ANA 2023:DEV 2023:NC 2023:SEE
 Physics 13 2 2022:MAL 2022:ROY 2024:ROY
 Physics 13 3 2025:S 2026:NW 2026:S 2026:W
+
+// ART
+Art 12 3 2023:NW 2024:NW
+
+Art 13 1 2020:NW
+Art 13 2 2020:NW
+Art 13 3 2024:NW 2026:S
+
+// GEOGRAPHY
+Geography 12 1 2019:NW
+Geography 12 2 2020:S
+Geography 12 3 2019:S 2024:NW
+
+// HISTORY OF SRI LANKA
+History 12 1 2019:NW
+History 12 2 2020:NW
+History 12 3 2023:NW 2024:NW
+
+// HOME ECONOMICS
+Home 12 1 2019:NW
+Home 12 2 2020:M
+Home 12 3 2023:NW 2024:NW
+
+Home 13 1 2019:NW 2020:NW
+Home 13 3 2025:NC 2026:NW
+
+// MEDIA STUDIES
+Media 12 1 2019:NW
+Media 12 2 2020:NW
+Media 12 3 2023:NW 2024:NW
+
+Media 13 1 2018:S 2020:NW
+Media 13 2 2020:NW
+Media 13 3 2025:NW 2026:NW
+
+// POLITICAL SCIENCE
+Political 12 2 2020:NW
+Political 12 3 2023:NW 2024:NW
+
+Political 13 1 2018:S 2020:NW
+Political 13 2 2020:S
+Political 13 3 2025:NW 2026:NW
+
 `;
 
 paperData.trim().split("\n").forEach(line => {
@@ -427,16 +496,16 @@ paperData.trim().split("\n").forEach(line => {
   });
 });
 
-/* Chemistry Grade 13 - Special filename */
+/* SPECIAL FILENAMES */
 
+// Chemistry Grade 13
 addSpecial(
   "Chemistry", 13, 2, 2021, "Sinhala",
   "Devi Balika Vidyalaya",
   "Grade 13 Chemistry 2nd Term Test Paper Sinhala Medium 2021 (Devi Balika Vidyalaya) – Question paper.pdf"
 );
 
-/* Existing ICT files */
-
+// ICT
 addSpecial(
   "ICT", 12, 3, 2023, "Unknown",
   "Southern Province",
@@ -455,7 +524,92 @@ addSpecial(
   "ICT_13_S_2.pdf"
 );
 
-/* Display and filtering */
+// ART Grade 12 - Tamil
+addSpecial(
+  "Art", 12, 1, 2018, "Tamil",
+  "North Western Province",
+  "Grade 12 Art 1st Term Test Paper Tamil Medium 2018 (North Western Province).pdf"
+);
+
+// ART Grade 12 - Term 2
+addSpecial(
+  "Art", 12, 2, 2020, "Sinhala",
+  "",
+  "Grade 12 Art 2nd Term Test Paper Sinhala Medium 2020 – Question paper.pdf"
+);
+
+// MEDIA STUDIES - Term 2
+addSpecial(
+  "Media", 12, 2, 2020, "Sinhala",
+  "Southern Province",
+  "Grade 12 Media Studies 2nd Term Test Paper Sinhala Medium 2020 (Southern Province) – Question paper.pdf"
+);
+
+// POLITICAL SCIENCE - Answers
+addSpecial(
+  "Political", 12, 2, 2020, "Sinhala",
+  "Answers",
+  "Grade 12 Political Science 2nd Term Test Paper Sinhala Medium 2020 – Answers.pdf"
+);
+
+// SINHALA
+// These filenames do not specify the medium.
+
+addSpecial(
+  "Sinhala", 12, 2, 2020, "Unknown",
+  "North Western Province",
+  "Grade 12 Sinhala 2nd Term Test Paper 2020 (North Western Province).pdf"
+);
+
+addSpecial(
+  "Sinhala", 12, 2, 2020, "Unknown",
+  "",
+  "Grade 12 Sinhala 2nd Term Test Paper 2020 – Question paper.pdf"
+);
+
+addSpecial(
+  "Sinhala", 12, 3, 2023, "Unknown",
+  "North Western Province",
+  "Grade 12 Sinhala 3rd Term Test Paper 2023 (North Western Province).pdf"
+);
+
+addSpecial(
+  "Sinhala", 12, 3, 2024, "Unknown",
+  "North Western Province",
+  "Grade 12 Sinhala 3rd Term Test Paper 2024 (North Western Province).pdf"
+);
+
+addSpecial(
+  "Sinhala", 13, 1, 2018, "Unknown",
+  "Southern Province",
+  "Grade 13 Sinhala 1st Term Test Paper 2018 (Southern Province).pdf"
+);
+
+addSpecial(
+  "Sinhala", 13, 1, 2020, "Unknown",
+  "North Western Province",
+  "Grade 13 Sinhala 1st Term Test Paper 2020 (North Western Province).pdf"
+);
+
+addSpecial(
+  "Sinhala", 13, 2, 2020, "Unknown",
+  "Southern Province",
+  "Grade 13 Sinhala 2nd Term Test Paper 2020 (Southern Province).pdf"
+);
+
+addSpecial(
+  "Sinhala", 13, 3, 2023, "Unknown",
+  "North Western Province",
+  "Grade 13 Sinhala 3rd Term Test Paper 2023 (North Western Province).pdf"
+);
+
+addSpecial(
+  "Sinhala", 13, 3, 2026, "Unknown",
+  "North Western Province",
+  "Grade 13 Sinhala 3rd Term Test Paper 2026 (North Western Province).pdf"
+);
+
+/* DISPLAY AND FILTERING */
 
 const search = document.getElementById("search");
 const subject = document.getElementById("subject");
@@ -499,6 +653,7 @@ function render() {
   );
 
   paperList.replaceChildren();
+
   count.textContent = `${filtered.length} papers found`;
 
   if (!filtered.length) {
@@ -566,6 +721,7 @@ search.addEventListener("input", render);
 });
 
 render();
+
 </script>
 
 </body>
